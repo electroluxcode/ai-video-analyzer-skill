@@ -1,6 +1,6 @@
 **中文** · [English](README.en.md)
 
-# AI Video Analyzer Skill
+# video-analyzer-skill
 
 让 Codex、Claude Code 等 AI 助手理解视频内容，结合画面、语音与音效生成**结构化分析数据**和**交互式可视化报告**。
 
@@ -13,12 +13,12 @@
 准备 Node.js、Python 3.10+、[uv](https://docs.astral.sh/uv/) 和 [FFmpeg](https://ffmpeg.org/download.html)（含 ffprobe）。在目标项目的根目录运行以下命令。
 
 ```sh
-npx skills add https://github.com/electroluxcode/ai-video-analyzer-skill
+npx skills add https://github.com/electroluxcode/video-analyzer-skill
 ```
 
 **2. 把视频交给 AI 助手**
 
-> 用 ai-video-analyzer-skill 分析 `D:\视频\渲染大赛.mp4`。
+> 用 video-analyzer-skill 分析 `D:\视频\渲染大赛.mp4`。
 
 也可以补充分析目标和保存位置。
 
@@ -30,7 +30,7 @@ npx skills add https://github.com/electroluxcode/ai-video-analyzer-skill
 
 ## 报告预览
 
-点击查看器右上角的「打开示例项目」，或在查看器中选择 [`examples/demo/`](examples/demo/) 文件夹。静态网站可通过 `web-ui/index.html?project=examples/demo` 直达示例。
+[在线查看器](https://electroluxcode.github.io/video-analyzer-skill/web-ui/index.html) · [体验示例](https://electroluxcode.github.io/video-analyzer-skill/web-ui/index.html?project=examples/demo) · [示例文件](examples/demo/)
 
 ### 分镜预览
 
@@ -42,7 +42,7 @@ npx skills add https://github.com/electroluxcode/ai-video-analyzer-skill
 
 ## 项目与输出
 
-默认保存在 `~/.ai-video-analyzer/workspace/<项目ID>/`。每个项目包含原片副本、`audio.mp3`、`project.json` 和 `report/`。
+默认保存在 `~/.video-analyzer-skill/workspace/<项目ID>/`。每个项目包含原片副本、`audio.mp3`、`project.json` 和 `report/`。
 
 
 | 功能                                          | 可以做什么                                     | `report/` 中的主要文件                        |
@@ -85,4 +85,4 @@ python run.py init_workspace --require-complete --verify-frames --preview "D:\�
 | 音效分离       | Bandit v2 Multi                                                                                                                                                     | 默认         |     149 MB |
 | 分镜描述初稿   | [Qwen3-VL-2B-Instruct ONNX（CPU INT4）](https://huggingface.co/onnx-community/Qwen3-VL-2B-Instruct-ONNX/tree/main/onnxruntime/cpu_and_mobile/cpu-int4-rtn-block-32) | 推荐（可选） |    1.44 GB |
 
-默认模型按需下载到 `~/.ai-video-analyzer/models/`，合计约 **3.34 GB**。视觉模型仅用于辅助起草分镜描述。主 Agent 会逐镜核对原片，最后综合画面、字幕和声音生成全文总结。
+默认模型按需下载到 `~/.video-analyzer-skill/models/`，合计约 **3.34 GB**。视觉模型仅用于辅助起草分镜描述。主 Agent 会逐镜核对原片，最后综合画面、字幕和声音生成全文总结。

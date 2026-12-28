@@ -9,7 +9,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "ai-video-analyzer-skill"
+name = "video-analyzer-skill"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

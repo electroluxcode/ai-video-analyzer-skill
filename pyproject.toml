@@ -1,5 +1,5 @@
 [project]
-name = "ai-video-analyzer-skill"
+name = "video-analyzer-skill"
 version = "0.1.0"
 description = "Local video analysis with speaker-aware subtitles, audio separation and storyboard previews"
 requires-python = ">=3.10,<3.12"

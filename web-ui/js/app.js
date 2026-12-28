@@ -27,7 +27,7 @@ function render() {
   const ws = WSS[curWs];
   const tab = MODMAP[curTab] || MODULES[0];
   const m = ws.meta || {};
-  document.title = (m.title || ws.name) + ' · AI Video Analyzer Skill';
+  document.title = (m.title || ws.name) + ' · Video Analyzer Skill';
   if (mountedWs !== curWs) { mountPlayer(ws); mountedWs = curWs; }
   renderTabs();
   let html;

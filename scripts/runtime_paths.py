@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-HOME = Path.home() / ".ai-video-analyzer"
+HOME = Path.home() / ".video-analyzer-skill"
 MODELS = HOME / "models"
 WORKSPACE = HOME / "workspace"
 VENV = HOME / ".venv"
@@ -49,6 +49,14 @@ def link_directory(link, target):
 
 
 def prepare(root=SKILL_ROOT, home=HOME):
+    # Preserve existing virtualenv paths and avoid copying the model cache on upgrade.
+    previous = home.with_name(".ai-video-analyzer")
+    if home.name == HOME.name and not os.path.lexists(home) and previous.is_dir():
+        if previous.resolve().is_relative_to(root.resolve()):
+            raise SystemExit("运行数据必须保存在 Skill 目录之外")
+        link_directory(home, previous)
+        if not home.is_dir():
+            raise SystemExit(f"无法连接已有数据目录 {previous}，请检查 {home}")
     if home.resolve().is_relative_to(root.resolve()):
         raise SystemExit("运行数据必须保存在 Skill 目录之外")
     home.mkdir(parents=True, exist_ok=True)

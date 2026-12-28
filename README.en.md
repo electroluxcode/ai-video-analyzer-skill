@@ -1,6 +1,6 @@
 [中文](README.md) · **English**
 
-# AI Video Analyzer Skill
+# video-analyzer-skill
 
 Help Codex, Claude Code, and other AI agents understand video content by analyzing visuals, speech, and sound effects to produce **structured analysis data** and **interactive visual reports**.
 
@@ -13,12 +13,12 @@ Help Codex, Claude Code, and other AI agents understand video content by analyzi
 Install Node.js, Python 3.10+, [uv](https://docs.astral.sh/uv/), and [FFmpeg](https://ffmpeg.org/download.html) with ffprobe. Run the following command from the root of your project.
 
 ```sh
-npx skills add https://github.com/electroluxcode/ai-video-analyzer-skill
+npx skills add https://github.com/electroluxcode/video-analyzer-skill
 ```
 
 **2. Give your agent a video**
 
-> Use ai-video-analyzer-skill to analyze `D:\Videos\render-challenge.mp4`.
+> Use video-analyzer-skill to analyze `D:\Videos\render-challenge.mp4`.
 
 You can also ask a specific question or choose where to save the report.
 
@@ -30,7 +30,7 @@ The agent returns a **local preview link** and the **absolute project path**. Th
 
 ## Report preview
 
-Click **Open demo project** in the top-right corner of the viewer or open the [`examples/demo/`](examples/demo/) folder. On a static site, use `web-ui/index.html?project=examples/demo` to link directly to the demo.
+[Web viewer](https://electroluxcode.github.io/video-analyzer-skill/web-ui/index.html) · [Live demo](https://electroluxcode.github.io/video-analyzer-skill/web-ui/index.html?project=examples/demo) · [Sample project](examples/demo/)
 
 ### Storyboard
 
@@ -42,7 +42,7 @@ Click **Open demo project** in the top-right corner of the viewer or open the [`
 
 ## Projects and outputs
 
-Projects default to `~/.ai-video-analyzer/workspace/<project-id>/`. Each contains a copy of the source video, `audio.mp3`, `project.json`, and a `report/` folder.
+Projects default to `~/.video-analyzer-skill/workspace/<project-id>/`. Each contains a copy of the source video, `audio.mp3`, `project.json`, and a `report/` folder.
 
 | Feature | What you can do | Main files in `report/` |
 | --- | --- | --- |
@@ -83,4 +83,4 @@ Run `python run.py` after an update to restore the directory links. Deleting fil
 | Sound effect separation | Bandit v2 Multi | Default | 149 MB |
 | Draft shot descriptions | [Qwen3-VL-2B-Instruct ONNX (CPU INT4)](https://huggingface.co/onnx-community/Qwen3-VL-2B-Instruct-ONNX/tree/main/onnxruntime/cpu_and_mobile/cpu-int4-rtn-block-32) | Recommended (optional) | 1.44 GB |
 
-Default models download on demand to `~/.ai-video-analyzer/models/` and take up about **3.34 GB** in total. The optional vision model helps draft shot descriptions. The agent checks each shot against the source, then combines the visuals, captions, and audio into the final summary.
+Default models download on demand to `~/.video-analyzer-skill/models/` and take up about **3.34 GB** in total. The optional vision model helps draft shot descriptions. The agent checks each shot against the source, then combines the visuals, captions, and audio into the final summary.

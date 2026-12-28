@@ -1,4 +1,4 @@
-# Adapted for ai-video-analyzer-skill from rea-video (Copyright 2026 JuneYaooo, Apache-2.0).
+# Adapted for video-analyzer-skill from rea-video (Copyright 2026 JuneYaooo, Apache-2.0).
 # Modified model storage and integration; omitted unrelated export and detection features.
 """Sound effects on their own track: dialogue / music / effects separation, then effects found on that track.
 

@@ -19,7 +19,7 @@ class RuntimeTests(unittest.TestCase):
         self.home = self.base / "共享数据"
 
     def test_replaced_install_restores_links_and_shares_files(self):
-        self.assertEqual(WORKSPACE, Path.home() / ".ai-video-analyzer/workspace")
+        self.assertEqual(WORKSPACE, Path.home() / ".video-analyzer-skill/workspace")
         prepare(self.root, self.home)
         self.assertEqual(preview_port(self.home / "config.json"), DEFAULT_PORT)
         (self.home / ".venv").mkdir()
@@ -43,6 +43,18 @@ class RuntimeTests(unittest.TestCase):
             self.assertTrue((self.root / name).samefile(other / name))
             self.assertEqual((self.root / name / "marker").read_text(), "keep")
         self.assertEqual(preview_port(self.home / "config.json"), 18220)
+
+    def test_rename_reuses_existing_data_and_links(self):
+        old = self.base / ".ai-video-analyzer"
+        new = self.base / ".video-analyzer-skill"
+        prepare(self.root, old)
+        (old / "workspace/marker").write_text("keep")
+        (old / "config.json").write_text('{"preview_port": 18220}')
+        prepare(self.root, new)
+        prepare(self.root, new)
+        self.assertTrue((new / "models").samefile(self.root / "models"))
+        self.assertEqual((new / "workspace/marker").read_text(), "keep")
+        self.assertEqual(preview_port(new / "config.json"), 18220)
 
     def test_real_directory_is_never_replaced(self):
         old = self.root / "workspace"

@@ -1,4 +1,4 @@
-"""Run an AI Video Analyzer Skill command using the shared Python environment."""
+"""Run a Video Analyzer Skill command using the shared Python environment."""
 import argparse
 import os
 import subprocess

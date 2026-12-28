@@ -18,7 +18,7 @@ from vision import messages, model_directory
 
 class ModelPaths(unittest.TestCase):
     def test_models_share_user_storage(self):
-        models = Path.home() / ".ai-video-analyzer/models"
+        models = Path.home() / ".video-analyzer-skill/models"
         with patch.dict(os.environ, VIDEO_ANALYZE_AUDIO_MODELS=""):
             self.assertEqual(stems.models_dir(), models / "audio")
         self.assertEqual(vision.MODELS, models)

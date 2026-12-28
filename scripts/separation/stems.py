@@ -1,10 +1,10 @@
-# Adapted for ai-video-analyzer-skill from rea-video (Copyright 2026 JuneYaooo, Apache-2.0).
+# Adapted for video-analyzer-skill from rea-video (Copyright 2026 JuneYaooo, Apache-2.0).
 # Modified model storage and integration; omitted unrelated export and detection features.
 """Strip the soundtrack into stems: vocals (dry voice / singing) and music.
 
 Backend: UVR MDX-Net "Inst HQ 3" (ONNX, ~67 MB, CPU via onnxruntime). The model predicts the instrumental;
 vocals = mix - instrumental. Weights come from the public UVR model repo on GitHub and are cached in
-$VIDEO_ANALYZE_AUDIO_MODELS (default ~/.ai-video-analyzer/models/audio).
+$VIDEO_ANALYZE_AUDIO_MODELS (default ~/.video-analyzer-skill/models/audio).
 """
 from __future__ import annotations
 
