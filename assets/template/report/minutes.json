@@ -1,0 +1,22 @@
+{
+  "title": "TODO 纪要标题",
+  "overview": "TODO 一段话概述",
+  "aesthetics": [
+    {
+      "aspect": "TODO 拆解角度",
+      "t": 0.0,
+      "observation": "TODO 该时间点能看到或听到的变化",
+      "effect": "TODO 剪辑手法带来的效果"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "TODO 小节",
+      "t_start": 0.0,
+      "t_end": null,
+      "points": [
+        "TODO 要点"
+      ]
+    }
+  ]
+}

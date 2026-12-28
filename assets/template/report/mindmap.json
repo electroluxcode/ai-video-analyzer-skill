@@ -1,0 +1,16 @@
+{
+  "root": {
+    "label": "TODO 中心主题",
+    "children": [
+      {
+        "label": "TODO 分支",
+        "children": [
+          {
+            "label": "TODO 子节点",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

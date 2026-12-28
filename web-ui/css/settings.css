@@ -1,0 +1,26 @@
+#bootSettings { right:56px; }
+#moduleDialog {
+  width:min(380px,92vw); max-height:90vh; color:var(--ink); background:var(--surface);
+  padding:22px; border:1px solid var(--hairline-strong); border-radius:12px;
+  box-shadow:0 24px 90px #0008;
+}
+#moduleDialog::backdrop { background:#05060899; }
+#moduleTitle { font-size:17px; line-height:1.5; margin:0; }
+#prefNote { color:var(--muted); margin:4px 0 14px; font-size:12px; }
+.module-rows label { display:flex; gap:12px; align-items:center; min-height:46px;
+  border-top:1px solid var(--hairline); cursor:pointer; }
+.module-rows label svg { color:var(--muted); }
+.module-rows label:hover svg { color:rgb(var(--accent)); }
+.module-rows input {
+  appearance:none; margin:0 0 0 auto; width:34px; height:20px; padding:3px;
+  border-radius:12px; background:#51545d; cursor:pointer; transition:background .15s;
+}
+.module-rows input::before { content:""; display:block; height:14px; width:14px;
+  background:white; border-radius:50%; transition:transform .15s; }
+.module-rows input:checked { background:rgb(var(--accent)); }
+.module-rows input:checked::before { transform:translateX(14px); }
+.module-rows input:disabled { opacity:.48; cursor:not-allowed; }
+.module-actions { display:flex; align-items:center; gap:3px; border-top:1px solid var(--hairline); padding-top:16px; }
+.module-actions .out { padding:6px 8px; }
+.module-actions .pri { margin-left:auto; color:#111522; }
+#langDrop { right:46px; }

@@ -1,0 +1,21 @@
+[project]
+name = "ai-video-analyzer-skill"
+version = "0.1.0"
+description = "Local video analysis with speaker-aware subtitles, audio separation and storyboard previews"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "aiohttp>=3.12,<4",
+    "whisperx>=3.3,<4",
+    "librosa>=0.10",
+    "scenedetect>=0.7,<0.8",
+    "sherpa-onnx>=2.0.4",
+    "av>=17.1.0",
+    "pillow>=10",
+    "onnxruntime>=1.20,<2",
+    "onnxruntime-genai>=0.20,<0.21 ; python_full_version >= '3.11'",
+    "numpy>=2,<3",
+]
+
+[tool.uv]
+# GPU: 默认拉 CPU 版 torch; 需要显卡时:
+#   uv pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121

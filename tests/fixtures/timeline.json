@@ -1,0 +1,53 @@
+{
+  "video": "sample.mp4",
+  "events": [
+    {
+      "t": 0,
+      "end": 1,
+      "title": "深色片头",
+      "desc": "深蓝背景上，浅灰色 DEMO 字样位于正中央。",
+      "transition": "直接开场",
+      "analysis": {
+        "role": "引出片名",
+        "source": "平面标题",
+        "subjects": "深色底板",
+        "design": "居中留白",
+        "graphics": "浅灰字",
+        "rhythm": "首秒静置",
+        "sound": "测试画面，未确认同步音效"
+      }
+    },
+    {
+      "t": 1,
+      "end": 2,
+      "title": "静态彩条",
+      "desc": "背景切成竖直彩条，下方是黑白色块，中央文字保持不动。",
+      "transition": "硬切",
+      "analysis": {
+        "role": "对照色彩",
+        "source": "静态测试图",
+        "subjects": "彩条与灰阶",
+        "design": "竖向色块",
+        "graphics": "中央标题",
+        "rhythm": "硬切后定格",
+        "sound": "测试画面，未确认同步音效"
+      }
+    },
+    {
+      "t": 2,
+      "end": 3,
+      "title": "动态测试图",
+      "desc": "斜向彩带穿过竖向色块，左上角的计时数字随画面变化。",
+      "transition": "硬切",
+      "analysis": {
+        "role": "展示运动",
+        "source": "动态测试图",
+        "subjects": "彩带与计时数字",
+        "design": "斜线穿过竖条",
+        "graphics": "左上角计时",
+        "rhythm": "硬切后持续运动",
+        "sound": "测试画面，未确认同步音效"
+      }
+    }
+  ]
+}
