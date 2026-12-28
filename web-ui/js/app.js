@@ -137,6 +137,12 @@ window.addEventListener('resize', () => { if (curTab) render(); });
 /* ---------------- 启动页 i18n ---------------- */
 function renderBoot() {
   updateSettingsButtons();
+  for (const button of [$('#btnDemo'), $('#bootDemo')]) {
+    button.innerHTML = iconSvg('demo');
+    button.title = T('openDemo');
+    button.setAttribute('aria-label', button.title);
+    button.onclick = () => openLinkedProject(DEMO_PROJECT);
+  }
   const t = k => T(k);
   const el = id => document.getElementById(id);
   if (!el('bootEyebrow')) return;

@@ -18,6 +18,7 @@ except ImportError:
 SKILL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SKILL / "scripts"))
 import preview
+from build_demo import demo_script
 
 
 class PreviewTests(AioHTTPTestCase):
@@ -34,6 +35,15 @@ class PreviewTests(AioHTTPTestCase):
         (self.ws / "project.json").write_text(json.dumps(meta), encoding="utf8")
         (self.report / "minutes.json").write_text('{"overview":"第一版"}', encoding="utf8")
         return preview.create_app(self.root)
+
+    async def test_demo_bundle_matches_project_and_media_are_available(self):
+        script = SKILL / "web-ui/js/demo-data.js"
+        self.assertEqual(script.read_text(encoding="utf-8"), demo_script(),
+                         "Run python scripts/build_demo.py after updating examples/demo")
+        for path in preview.manifest(SKILL / "examples/demo")["files"]:
+            response = await self.client.head("/examples/demo/" + path)
+            self.assertEqual(response.status, 200, path)
+            self.assertEqual(response.content_length, (SKILL / "examples/demo" / path).stat().st_size)
 
     def test_cli_link_uses_only_directory_id(self):
         with patch.object(preview, "ROOT", self.root), patch.object(preview, "running", return_value=True):

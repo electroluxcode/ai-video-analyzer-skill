@@ -90,6 +90,23 @@ class ViewerTests(unittest.TestCase):
         self.page.set_input_files("#dir", str(folder))
         self.page.locator(".rtab.on").wait_for()
 
+    def test_bundled_demo_from_buttons_and_direct_path(self):
+        page = self.page
+        self.assertEqual(page.locator("#bootDemo").get_attribute("title"), "打开示例项目")
+        page.click("#bootDemo")
+        page.wait_for_function("document.querySelector('.pcard video')?.duration === 3")
+        self.assertEqual(page.locator(".guide-item").count(), 3)
+        self.open_first()
+        page.wait_for_function("document.title.startsWith('first')")
+        page.click("#btnDemo")
+        page.locator(".guide-item").first.wait_for()
+        self.assertEqual(page.locator(".wsitem").count(), 2)
+        page.goto((SKILL / "web-ui/index.html").as_uri() + "?project=examples/demo")
+        page.wait_for_function("document.querySelectorAll('.guide-thumb img').length === 3 && "
+                               "Array.from(document.querySelectorAll('.guide-thumb img')).every(i=>i.naturalWidth)")
+        page.click('[data-module="preview"]')
+        self.assertEqual(page.locator(".shot-info").count(), 3)
+
     def test_tabs_have_only_leading_icon_and_label_even_when_reports_are_missing(self):
         self.open_first()
         self.assertEqual(self.page.locator(".rtab > svg:first-child + span:last-child").count(), 6)
@@ -139,6 +156,18 @@ class ViewerTests(unittest.TestCase):
         page.reload()
         self.open_first()
         self.assertEqual(page.locator(".rtab").count(), 6)
+
+    def test_summary_aligns_with_storyboard(self):
+        page = self.page
+        item = dict(title="画面切换", start=0, end=1, points=["看背景变化"])
+        self.open_first(summary=dict(kind="learning", title="识别硬切", overview="观察相邻帧", items=[item]))
+        for width in (1920, 390):
+            with self.subTest(width=width):
+                page.set_viewport_size({"width": width, "height": 900})
+                page.click('[data-module="summary"]')
+                left = page.locator(".guide").bounding_box()["x"]
+                page.click('[data-module="preview"]')
+                self.assertEqual(left, page.locator("#content > :first-child").bounding_box()["x"])
 
     def test_lesson_replay_and_freeze_use_shared_video(self):
         page = self.page

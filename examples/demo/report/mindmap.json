@@ -1,0 +1,37 @@
+{
+  "root": {
+    "label": "三秒分镜示例",
+    "children": [
+      {
+        "label": "画面变化",
+        "children": [
+          {
+            "label": "深色片头",
+            "children": []
+          },
+          {
+            "label": "静态彩条",
+            "children": []
+          },
+          {
+            "label": "动态测试图",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "贯穿全片",
+        "children": [
+          {
+            "label": "居中标题",
+            "children": []
+          },
+          {
+            "label": "440 Hz 测试音",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

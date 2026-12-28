@@ -1,0 +1,55 @@
+{
+  "video": "sample.mp4",
+  "model": "Qwen3-VL-2B-Instruct-ONNX",
+  "reviewed": true,
+  "events": [
+    {
+      "t": 0,
+      "end": 1,
+      "title": "深色片头",
+      "desc": "深蓝背景上，浅灰色 DEMO 字样位于正中央。",
+      "transition": "直接开场",
+      "analysis": {
+        "role": "引出片名",
+        "source": "平面标题",
+        "subjects": "深色底板",
+        "design": "居中留白",
+        "graphics": "浅灰字",
+        "rhythm": "首秒静置",
+        "sound": "从开场就能听到稳定的 440 Hz 测试音，没有对白。"
+      }
+    },
+    {
+      "t": 1,
+      "end": 2,
+      "title": "静态彩条",
+      "desc": "深色底换成竖直彩条，下方出现深蓝、白、紫和黑色色块，中央的 DEMO 保持原位。",
+      "transition": "硬切",
+      "analysis": {
+        "role": "对照色彩",
+        "source": "静态测试图",
+        "subjects": "彩条与灰阶",
+        "design": "竖向色块",
+        "graphics": "中央标题",
+        "rhythm": "硬切后定格",
+        "sound": "1 秒处画面硬切，测试音的频率保持不变。"
+      }
+    },
+    {
+      "t": 2,
+      "end": 3,
+      "title": "动态测试图",
+      "desc": "斜向彩带穿过竖向色块，左上角的计时数字随画面变化。",
+      "transition": "硬切",
+      "analysis": {
+        "role": "展示运动",
+        "source": "动态测试图",
+        "subjects": "彩带与计时数字",
+        "design": "斜线穿过竖条",
+        "graphics": "左上角计时",
+        "rhythm": "硬切后持续运动",
+        "sound": "2 秒后彩带开始移动，测试音仍保持 440 Hz，未发现对应的独立音效。"
+      }
+    }
+  ]
+}

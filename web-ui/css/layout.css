@@ -142,7 +142,6 @@
   .inner { padding:22px 30px 52px; }
 
 @media (max-width:800px) {
-  .logo b { font-size:clamp(15px, 4.6vw, 22px); white-space:nowrap; }
   .boot-l { display:none; }
   body.bootmode #boot { grid-template-columns:1fr; }
   .boot-card { width:min(400px,90vw); }

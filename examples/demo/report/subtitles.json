@@ -1,0 +1,10 @@
+{
+ "language": null,
+ "source": {
+  "backend": "faster",
+  "model": "base",
+  "mode": "speech"
+ },
+ "diarization": "unavailable",
+ "segments": []
+}

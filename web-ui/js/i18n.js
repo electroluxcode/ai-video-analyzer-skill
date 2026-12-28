@@ -2,6 +2,7 @@
 /* ---------------- 多语言 ---------------- */
 const I18N = {
   zh: { summary:'全文总结', preview:'分镜预览', sub:'字幕轨道', quotes:'金句分析', audio:'音频分析', mindmap:'思维导图',
+        openDemo:'打开示例项目',
         settings:'模块设置', visible:'显示模块', remember:'自动保存到当前浏览器，对所有项目生效。', keep:'至少保留一个模块', temporary:'当前浏览器无法保存，仅本次生效。', reset:'恢复默认', done:'完成', cfg:'分析配置', open:'打开', ws:'工作区', summaryLabel:'摘要', notGen:'未生成',
         emptyFolder:'未找到可读取的项目，请选择项目文件夹或工作区', noMedia:'本工作区无视频 / 音频', segs:'段', playThis:'播放此句',
         infoLabel:'视频信息', fFile:'文件', fRes:'分辨率', fDur:'时长', fSize:'大小', fLang:'语言', fCreated:'创建时间', fTags:'标签',
@@ -10,6 +11,7 @@ const I18N = {
         bootCardTitle:'先选择一个起点', bootCardDesc:'选择或拖入工作区文件夹，每个视频对应一个子目录。',
         bootBtn:'打开文件夹', bootFoot:'打开 workspace 文件夹或单个项目' },
   en: { summary:'Summary', preview:'Storyboard', sub:'Subtitles', quotes:'Quotes', audio:'Audio', mindmap:'Mind Map',
+        openDemo:'Open demo project',
         settings:'Modules', visible:'Visible modules', remember:'Saved in this browser for all projects.', keep:'Keep at least one module', temporary:'Changes only apply to this session.', reset:'Reset', done:'Done', cfg:'Config', open:'Open', ws:'Workspaces', summaryLabel:'Summary', notGen:'Not generated',
         emptyFolder:'No readable project found. Select a project or workspace folder.', noMedia:'No video / audio in this workspace', segs:'clips', playThis:'Play this quote',
         infoLabel:'Video Info', fFile:'File', fRes:'Resolution', fDur:'Duration', fSize:'Size', fLang:'Language', fCreated:'Created', fTags:'Tags',
@@ -18,6 +20,7 @@ const I18N = {
         bootCardTitle:'Choose a starting point', bootCardDesc:'Select or drop a workspace folder with one subfolder per video.',
         bootBtn:'Open Folder', bootFoot:'Open workspace or a single project' },
   ja: { summary:'全文サマリー', preview:'カット確認', sub:'字幕', quotes:'引用', audio:'音声分析', mindmap:'マインドマップ',
+        openDemo:'サンプルプロジェクトを開く',
         settings:'表示設定', visible:'表示するモジュール', remember:'このブラウザの全プロジェクトに自動保存します。', keep:'最低 1 件を表示', temporary:'このセッションのみ保存します。', reset:'リセット', done:'完了', cfg:'設定', open:'開く', ws:'ワークスペース', summaryLabel:'要約', notGen:'未生成',
         emptyFolder:'プロジェクトまたはワークスペースのフォルダを選択してください', noMedia:'このワークスペースに動画/音声がありません', segs:'セグメント', playThis:'この引用を再生',
         infoLabel:'動画情報', fFile:'ファイル', fRes:'解像度', fDur:'長さ', fSize:'サイズ', fLang:'言語', fCreated:'作成', fTags:'タグ',

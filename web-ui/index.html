@@ -15,9 +15,10 @@
   <div class="main">
     <header>
       <button class="logo" id="logoBtn" title="AI Video Analyzer Skill · 本地工作区">
-        <b>AI Video Analyzer</b><span class="suffix">SKILL</span>
+        <b>video<i>.</i></b><span class="suffix">ANALYZER</span>
       </button>
       <span class="hspacer"></span>
+      <button class="tbtn" id="btnDemo"></button>
       <button class="tbtn" id="btnSettings" aria-haspopup="dialog"></button>
       <button class="tbtn" id="btnLang" title="Language / 语言">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
@@ -44,6 +45,7 @@
 <div id="cfgmask"><div id="cfgbox"></div></div>
 <dialog id="moduleDialog" aria-labelledby="moduleTitle"></dialog>
 <div id="boot">
+  <button class="boot-lang-tbtn" id="bootDemo"></button>
   <button class="boot-lang-tbtn" id="bootSettings" aria-haspopup="dialog"></button>
   <button class="boot-lang-tbtn" id="bootLangBtn" title="Language / 语言">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/></svg>
@@ -71,6 +73,7 @@
 
 <script src="js/core.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/demo-data.js"></script>
 <script src="js/workspace.js"></script>
 <script src="js/player.js"></script>
 <script src="js/guide-frames.js"></script>

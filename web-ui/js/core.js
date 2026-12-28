@@ -18,6 +18,7 @@ const noteName = m => ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][((M
 
 /* ---------------- lucide 图标 (官方 path, 24 网格 stroke 2) ---------------- */
 const LUCIDE = {
+  demo: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4Z"/>',
   play: '<polygon points="6 3 20 12 6 21 6 3"/>',
   pause: '<rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>',
   skipBack: '<polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/>',

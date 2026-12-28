@@ -144,7 +144,8 @@ def create_app(root=ROOT):
     app = web.Application(middlewares=[local_only])
     app.add_routes([web.get("/api/status", status), web.post("/api/stop", stop),
                     web.get("/api/project", project), web.get("/api/asset", asset),
-                    web.static("/web-ui/", SKILL_ROOT / "web-ui")])
+                    web.static("/web-ui/", SKILL_ROOT / "web-ui"),
+                    web.static("/examples/demo/", SKILL_ROOT / "examples/demo")])
     return app
 
 

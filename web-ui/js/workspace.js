@@ -4,25 +4,35 @@ const VIDEO_EXT = /\.(mp4|mkv|webm|mov|m4v|avi)$/i, AUDIO_EXT = /\.(mp3|wav|m4a|
 const mediaUrl = file => file instanceof Blob ? URL.createObjectURL(file) : file.url;
 let importId = 0;
 
-// Feed local links through the same importer as directory selection. Keep large assets lazy.
-async function openLinkedProject() {
-  const project = new URLSearchParams(location.search).get('project');
+// Only the bundled example uses static paths. User projects still go through the local API.
+const DEMO_PROJECT = 'examples/demo';
+
+async function projectManifest(project) {
+  if (project === DEMO_PROJECT) return DEMO_DATA;
+  if (!project || location.protocol === 'file:') throw new Error('需要本机预览链接');
+  const response = await fetch('/api/project?' + new URLSearchParams({project}));
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.json();
+}
+
+async function openLinkedProject(project = new URLSearchParams(location.search).get('project')) {
   if (project === null) return;
   const id = ++importId;
   try {
-    if (!project || location.protocol === 'file:') throw new Error('需要本机预览链接');
-    const response = await fetch('/api/project?' + new URLSearchParams({project}));
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const {reports, files, name} = await response.json();
+    const {reports, files, name} = await projectManifest(project);
     const entry = path => ({name:path.split('/').pop(), webkitRelativePath:project + '/' + path});
     const sources = Object.entries(reports).map(([path, data]) => ({...entry(path), data}));
     for (const [path, size] of Object.entries(files)) {
-      sources.push({...entry(path), size, url:'/api/asset?' + new URLSearchParams({project, path})});
+      const url = project === DEMO_PROJECT
+        ? `../${DEMO_PROJECT}/${path}`
+        : '/api/asset?' + new URLSearchParams({project, path});
+      sources.push({...entry(path), size, url});
     }
     if (id === importId) await ingestFiles(sources, id, {project, name});
   } catch (error) {
     if (id !== importId) return;
     console.warn('Project preview', error);
+    if (WSS.length) return toast(T('linkError'));
     $('#bootCardTitle').textContent = T('linkError');
     $('#bootCardDesc').textContent = project + ' · ' + T('bootFoot');
   }

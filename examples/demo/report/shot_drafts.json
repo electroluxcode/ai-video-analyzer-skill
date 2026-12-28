@@ -1,0 +1,49 @@
+{
+ "video": "sample.mp4",
+ "model": "Qwen3-VL-2B-Instruct-ONNX",
+ "runtime": "onnxruntime-genai",
+ "reviewed": false,
+ "inputs": [
+  "mid",
+  "tail"
+ ],
+ "shots": [
+  {
+   "n": 0,
+   "t": 0.0,
+   "end": 1.0,
+   "frame_times": [
+    0.0,
+    0.5,
+    0.95
+   ],
+   "title": "Demo",
+   "desc": "白色文字在深色背景上显示"
+  },
+  {
+   "n": 1,
+   "t": 1.0,
+   "end": 2.0,
+   "frame_times": [
+    1.0,
+    1.5,
+    1.95
+   ],
+   "title": "电视测试画面",
+   "desc": "带有彩色条纹的电视测试画面，中央有“DEMO”字样。"
+  },
+  {
+   "n": 2,
+   "t": 2.0,
+   "end": 3.0,
+   "frame_times": [
+    2.0,
+    2.5,
+    2.95
+   ],
+   "title": "视频信号测试画面",
+   "desc": "彩色条纹背景上的“DEMO”字样，带有动态像素干扰。"
+  }
+ ],
+ "complete": true
+}

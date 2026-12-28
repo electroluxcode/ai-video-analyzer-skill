@@ -1,4 +1,4 @@
-.guide {max-width:850px;margin:auto;overflow-wrap:anywhere;line-height:1.8}
+.guide {max-width:850px;overflow-wrap:anywhere;line-height:1.8}
 .guide-kicker,.guide-meta {display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:600;color:rgb(var(--accent))}
 .guide-kicker span {border-left:1px solid var(--hairline-strong);padding-left:10px;color:var(--muted);font-weight:400}
 .guide h1 {font-size:23px;line-height:1.45;margin:9px 0}
