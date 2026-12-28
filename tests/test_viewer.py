@@ -90,6 +90,21 @@ class ViewerTests(unittest.TestCase):
         self.page.set_input_files("#dir", str(folder))
         self.page.locator(".rtab.on").wait_for()
 
+    def test_demo_quote_replays_the_captioned_line(self):
+        page = self.page
+        page.click("#bootDemo")
+        page.wait_for_function("document.querySelector('.pcard video')?.duration === 3")
+        page.click('[data-module="sub"]')
+        captions = page.locator(".dlg-row .tx").all_text_contents()
+        self.assertEqual(captions, ["背景在变，", "标题没动。"])
+        page.click('[data-module="quotes"]')
+        self.assertEqual(page.inner_text(".mm-hl-quote-col .serif"), "「" + "".join(captions) + "」")
+        page.click(".mm-hl-quote-foot button")
+        page.wait_for_function("""() => {
+            const video = document.querySelector('.pcard video');
+            return video.paused && Math.abs(video.currentTime - 2.45) < .02;
+        }""")
+
     def test_bundled_demo_from_buttons_and_direct_path(self):
         page = self.page
         self.assertEqual(page.locator("#bootDemo").get_attribute("title"), "打开示例项目")

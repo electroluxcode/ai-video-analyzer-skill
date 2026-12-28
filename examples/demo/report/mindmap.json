@@ -31,6 +31,19 @@
             "children": []
           }
         ]
+      },
+      {
+        "label": "旁白",
+        "children": [
+          {
+            "label": "背景在变",
+            "children": []
+          },
+          {
+            "label": "标题没动",
+            "children": []
+          }
+        ]
       }
     ]
   }

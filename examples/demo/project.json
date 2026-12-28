@@ -4,5 +4,6 @@
   "video": "sample.mp4",
   "audio": "audio.mp3",
   "duration": 3.0,
-  "created": "2026-12-25T14:41:00"
+  "created": "2026-12-25T14:41:00",
+  "language": "zh"
 }

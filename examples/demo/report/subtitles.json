@@ -1,10 +1,18 @@
 {
- "language": null,
- "source": {
-  "backend": "faster",
-  "model": "base",
-  "mode": "speech"
- },
- "diarization": "unavailable",
- "segments": []
+  "language": "zh",
+  "diarization": "single",
+  "segments": [
+    {
+      "start": 0.4,
+      "end": 1.2,
+      "speaker": "旁白",
+      "text": "背景在变，"
+    },
+    {
+      "start": 1.7,
+      "end": 2.45,
+      "speaker": "旁白",
+      "text": "标题没动。"
+    }
+  ]
 }
