@@ -1,0 +1,43 @@
+name: Deploy video viewer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web-ui/**'
+      - 'examples/demo/**'
+      - 'viewer.html'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Stage the viewer and bundled demo
+        run: |
+          mkdir -p _site/examples
+          cp viewer.html _site/index.html
+          cp -R web-ui _site/
+          cp -R examples/demo _site/examples/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,6 +2,11 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <title>AI Video Analyzer Skill</title>
-<meta http-equiv="refresh" content="0;url=web-ui/index.html">
+<script>
+  const viewer = new URL('web-ui/index.html', location.href);
+  viewer.search = location.search || (location.protocol === 'file:' ? '' : '?project=examples/demo');
+  viewer.hash = location.hash;
+  location.replace(viewer);
+</script>
 <a href="web-ui/index.html">打开视频分析查看器</a>
 </html>

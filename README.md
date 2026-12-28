@@ -10,10 +10,10 @@
 
 **1. 安装 Skill**
 
-准备 Node.js、Python 3.10+、[uv](https://docs.astral.sh/uv/) 和 [FFmpeg](https://ffmpeg.org/download.html)（含 ffprobe）。在目标项目中运行以下命令，路径指向本仓库的本地副本。
+准备 Node.js、Python 3.10+、[uv](https://docs.astral.sh/uv/) 和 [FFmpeg](https://ffmpeg.org/download.html)（含 ffprobe）。在目标项目的根目录运行以下命令。
 
 ```sh
-npx skills add ../ai-video-analyzer-skill
+npx skills add https://github.com/electroluxcode/ai-video-analyzer-skill
 ```
 
 **2. 把视频交给 AI 助手**
