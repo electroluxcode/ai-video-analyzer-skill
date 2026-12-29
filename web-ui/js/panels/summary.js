@@ -50,12 +50,26 @@ function viewSummary(ws) {
   const [type, heading, unit] = GUIDE_TYPES[report.kind];
   const locate = (t,label) => guideTime(t) && t < duration
     ? `<button class="guide-focus" data-locate="${t}" title="定位并暂停">${label} <span class="num">${fmt(t)}</span></button>` : '';
-  const insights = guideList(report.insights).filter(a => reportText(a?.title) && reportText(a.body));
+  const notes = key => guideList(report[key]).filter(a => reportText(a?.title) && reportText(a.body));
+  const section = (key, label) => {
+    const entries = notes(key).filter(a => key !== 'picks' || (guideTime(a.t) && a.t < duration));
+    if (!entries.length) return '';
+    return `<section class="guide-section" data-section="${key}"><h2>${label}</h2>
+      ${entries.map((a,i) => `<div class="guide-note">
+        <h3>${key === 'workflow' ? `<span class="num">${shotNo(i)}</span>` : ''}${shotText(a.title)}
+          ${locate(a.t,'定位')}</h3>
+        <p>${shotText(a.body)}</p>
+      </div>`).join('')}</section>`;
+  };
+  const insights = notes('insights');
   const frames = guideList(ws.datasets.cuts?.cuts).flatMap(c => frameList(ws,c));
   return `<article class="guide" data-kind="${report.kind}">
     <div class="guide-kicker">${type}${items.length ? `<span>${items.length} ${unit}</span>` : ''}</div>
     <h1>${shotText(reportText(report.title) || heading)}</h1>
     ${overview ? `<p class="guide-intro">${shotText(overview)}</p>` : ''}
+    ${section('picks','最值得看的地方')}
+    ${section('workflow','可复用的 SOP')}
+    ${section('structure','构思与布局')}
     ${insights.length ? `<aside class="guide-insights">${insights.map((a,i) => `
       <details ${i === 0 ? 'open' : ''}><summary>${shotText(a.title)}</summary>
         <p>${shotText(a.body)} ${locate(a.t,'定位')}</p></details>`).join('')}</aside>` : ''}

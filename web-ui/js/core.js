@@ -58,7 +58,7 @@ const MODULES = [
 ];
 const MODMAP = Object.fromEntries(MODULES.map(t => [t.key, t]));
 const SKELETONS = {
-  summary:{kind:'general',title:'TODO',overview:'TODO',items:[{start:0,end:1,title:'TODO',points:['TODO']}],insights:[]},
+  summary:{kind:'general',title:'TODO',overview:'TODO',picks:[],workflow:[],structure:[],items:[{start:0,end:1,title:'TODO',points:['TODO']}]},
   minutes:{title:'TODO',overview:'TODO',aesthetics:[{aspect:'TODO',t:0,observation:'TODO',effect:'TODO'}],
     sections:[{heading:'TODO',t_start:0,t_end:null,points:['TODO']}]},
   quotes:{items:[{t:0,end:null,quote:'TODO',speaker:'',why:'TODO',tag:'',tone:'accent'}]},

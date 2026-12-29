@@ -201,6 +201,23 @@ class WorkspaceValidation(unittest.TestCase):
                 self.mutate("report/summary.json", keys, value)
                 self.reject(expected)
 
+    def test_structured_summary_can_omit_steps_but_needs_evidence(self):
+        path = self.report / "summary.json"
+        report = read_object(path)
+        note = dict(title="换景", body="标题保持在原位。")
+        report.update(picks=[dict(note, t=2.5), dict(note, t=0)], workflow=[], structure=[note])
+        write_json(path, report)
+        with redirect_stdout(io.StringIO()):
+            self.assertTrue(validate(self.ws, require_complete=True))
+        for key, value in [
+            ("picks", []), ("picks", [note]), ("picks", [dict(note, t=3)]),
+            ("structure", []), ("structure", [dict(note, body=" ")]),
+            ("workflow", [dict(note, t=-1)]), ("workflow", "操作"),
+        ]:
+            with self.subTest(key=key, value=value):
+                write_json(path, {**report, key: value})
+                self.reject(key)
+
     def test_full_delivery_has_the_same_requirements_for_every_summary_kind(self):
         required = ("minutes.json", "quotes.json", "mindmap.json", "subtitles.json",
                     "pitch.json", "cuts.json")

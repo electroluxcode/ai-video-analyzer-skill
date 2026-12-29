@@ -142,13 +142,19 @@ def check_summary(data, duration):
         if "focus" in item:
             focus = number(item["focus"], f"{k}.focus")
             require(start <= focus < min(end, duration), f"{k}.focus 不在片段内")
-    for i, note in enumerate(array(data.get("insights", []), "insights")):
-        k = f"insights[{i}]"
-        obj(note, k)
-        for field in ("title", "body"):
-            title(note.get(field), f"{k}.{field}")
-        if "t" in note:
-            require(number(note["t"], f"{k}.t") < duration, f"{k}.t 超出原片")
+    # Old reports contain only items and optional insights. Keep them readable.
+    structured = any(key in data for key in ("picks", "workflow", "structure"))
+    for group in ("picks", "workflow", "structure", "insights"):
+        notes = array(data.get(group, []), group)
+        if structured and items and group in ("picks", "structure"):
+            require(notes, f"{group} 不可为空")
+        for i, note in enumerate(notes):
+            k = f"{group}[{i}]"
+            obj(note, k)
+            for field in ("title", "body"):
+                title(note.get(field), f"{k}.{field}")
+            if group == "picks" or "t" in note:
+                require(number(note.get("t"), f"{k}.t") < duration, f"{k}.t 超出原片")
 
 
 def check_report(name, data, duration):

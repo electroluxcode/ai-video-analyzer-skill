@@ -46,7 +46,7 @@ Projects default to `~/.video-analyzer-skill/workspace/<project-id>/`. Each cont
 
 | Feature | What you can do | Main files in `report/` |
 | --- | --- | --- |
-| [Summary](references/summary.md) | Jump from a finding to the scene and pause on a key frame | `summary.json` |
+| [Summary](references/summary.md) | Read the main takeaway, key moments, applicable steps and structure, then replay individual scenes | `summary.json` |
 | [Storyboard](references/storyboard.md) | Loop a shot and compare its first, middle, and last frames to study composition and cuts | `cuts.md`, `cuts.json`, `timeline.json` |
 | [Subtitles](references/subtitles.md) | Follow speakers, replay individual lines, and export SRT captions | `subtitles.json`, `subtitles.srt` |
 | [Audio](references/audio.md) | Listen to vocals, music, and effects separately. Find pauses and sound cues. | `audio.md`, `pitch.json`, `stems/` when available |

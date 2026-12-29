@@ -184,12 +184,30 @@ class ViewerTests(unittest.TestCase):
                 page.click('[data-module="preview"]')
                 self.assertEqual(left, page.locator("#content > :first-child").bounding_box()["x"])
 
+    def test_summary_reading_order_and_pick_navigation(self):
+        page = self.page
+        note = dict(title="比较 <切点>", body="文字位置保持不变。")
+        report = dict(kind="learning", title="如何识别切镜？", overview="观察背景变化。",
+                      picks=[dict(note, t=1.2)], workflow=[note, note], structure=[note],
+                      items=[dict(title="换景", start=1, end=2, points=["看背景变化"])])
+        self.open_first(summary=report)
+        sections = page.locator(".guide > .guide-intro, .guide > section, .guide > .guide-head")
+        self.assertEqual(sections.evaluate_all("els => els.map(e => e.dataset.section || e.className)"),
+                         ["guide-intro", "picks", "workflow", "structure", "guide-head"])
+        self.assertIn("<切点>", page.inner_text('[data-section="picks"]'))
+        self.assertEqual(page.locator('[data-section="workflow"] .guide-note').count(), 2)
+        page.click('[data-section="picks"] button')
+        page.wait_for_selector(".guide-item.is-current")
+        self.assertAlmostEqual(page.locator("video").evaluate("v=>v.currentTime"), 1.2, places=2)
+        self.assertTrue(page.locator("video").evaluate("v=>v.paused"))
+
     def test_lesson_replay_and_freeze_use_shared_video(self):
         page = self.page
         item = dict(title="画面切换", start=1, end=1.5, focus=1.2, points=["看背景变化"])
         self.open_first(summary=dict(kind="learning", title="识别硬切", overview="观察相邻帧", items=[item]))
         self.assertIn("知识点时间轴", page.inner_text(".guide"))
         self.assertNotIn("开场文字", page.inner_text(".guide"))
+        self.assertEqual(page.locator(".guide-section").count(), 0)
         self.assertEqual(page.locator("video, audio").count(), 1)
         page.wait_for_function("document.querySelector('.guide-thumb img')?.naturalWidth > 0")
         self.assertEqual(page.locator("video").evaluate("v=>v.currentTime"), 0)
