@@ -1,6 +1,6 @@
 [project]
 name = "video-analyzer-skill"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local video analysis with speaker-aware subtitles, audio separation and storyboard previews"
 requires-python = ">=3.10,<3.12"
 dependencies = [

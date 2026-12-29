@@ -1,6 +1,8 @@
 ---
 name: video-analyzer-skill
 description: 分析本地视频和音频，生成带时间码的字幕、分轨、逐镜说明和可浏览报告。适用于识别说话人、分析 MV、修复分镜或字幕不同步，以及创建或更新视频分析项目。
+metadata:
+  version: "0.2.0"
 ---
 
 # video-analyzer-skill
