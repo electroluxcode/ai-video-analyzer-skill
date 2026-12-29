@@ -10,10 +10,14 @@ Help Codex, Claude Code, and other AI agents understand video content by analyzi
 
 **1. Install the skill**
 
-Install Node.js, Python 3.10+, [uv](https://docs.astral.sh/uv/), and [FFmpeg](https://ffmpeg.org/download.html) with ffprobe. Run the following command from the root of your project.
+Open Codex, Claude Code, or another AI agent in your project and paste this prompt into the chat.
 
-```sh
-npx skills add https://github.com/electroluxcode/video-analyzer-skill
+```text
+Install video-analyzer-skill for this project by cloning the full repository into your project-level skills directory.
+https://github.com/electroluxcode/video-analyzer-skill
+Check for Python 3.10+, uv, and FFmpeg (including ffprobe). Install any missing dependencies.
+Run python run.py from the skill root to initialize the environment and verify that you can read SKILL.md.
+Tell me where you installed the skill, whether verification passed, and whether I need to restart the session.
 ```
 
 **2. Give your agent a video**

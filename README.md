@@ -10,10 +10,14 @@
 
 **1. 安装 Skill**
 
-准备 Node.js、Python 3.10+、[uv](https://docs.astral.sh/uv/) 和 [FFmpeg](https://ffmpeg.org/download.html)（含 ffprobe）。在目标项目的根目录运行以下命令。
+在目标项目中打开 Codex、Claude Code 等 AI 助手，复制下面这段话发给它。
 
-```sh
-npx skills add https://github.com/electroluxcode/video-analyzer-skill
+```text
+请为当前项目安装 video-analyzer-skill，完整克隆以下仓库到你的项目级 skills 目录下。
+https://github.com/electroluxcode/video-analyzer-skill
+检查并安装缺失的依赖，包括 Python 3.10+、uv 和 FFmpeg（含 ffprobe）。
+在 Skill 根目录运行 python run.py 初始化环境，确认能读取 SKILL.md。
+完成后告诉我安装路径、验证结果，以及是否需要重启会话。
 ```
 
 **2. 把视频交给 AI 助手**
